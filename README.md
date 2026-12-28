@@ -115,7 +115,7 @@ Copy `.env.example`. All variables are optional locally.
 | Variable | Default | Purpose |
 |---|---|---|
 | `PORT` | `4700` | HTTP port |
-| `HOST` | `127.0.0.1` | Bind address. The Docker image sets `0.0.0.0` |
+| `HOST` | `0.0.0.0` | Bind address; suitable for local and hosted deployments |
 | `TENSORPASS_SITE_KEY` | empty | Public `tpk_` key. Also served at `/.well-known/tensorpass-site.txt` (the documented domain proof) |
 | `RELAY_DATA_DIR` | `./data` | Where `tickets.jsonl` is written (file mode 0600) |
 | `RELAY_ALLOWED_ORIGINS` | empty | **Required on a real domain.** Public origins for Host/Origin validation and CORS |
