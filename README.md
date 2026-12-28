@@ -76,7 +76,7 @@ Stack: Node.js `http` module, plain JavaScript, `node:test`, Playwright (Python)
 
 ## AI Connect and MCP integration
 
-**Web Component.** `public/index.html` loads `@tensorpass/aiconnect-elements@0.1` from jsDelivr and renders `<aiconnect-chat variant="popup" mcp="/api/mcp" system="..." suggestions="..." tool-labels="...">`, with `data-site-key` on the script tag when a valid `tpk_` key is configured. These are the attributes shown in the AI Connect README. If the script cannot load, the page shows a notice instead of failing silently.
+**Web Component.** `public/index.html` loads `@tensorpass/aiconnect-elements@0.1` from jsDelivr and renders `<aiconnect-chat variant="popup" approval="ask" mcp="/api/mcp" system="..." suggestions="..." tool-labels="...">`, with `data-site-key` on the script tag when a valid `tpk_` key is configured. These are the attributes shown in the AI Connect README. If the script cannot load, the page shows a notice instead of failing silently.
 
 **MCP endpoint.** AI Connect's `McpToolSource` connects over Streamable HTTP. The AI Connect docs describe a stateless server that answers GET with 405 and expects tool arguments to be validated by the server. Relay follows that:
 
@@ -106,7 +106,7 @@ Not implemented: SSE streaming, progress notifications, sessions, tasks, resourc
 | `<aiconnect-chat>` loads and calls the tools in a real browser with AI Wallet | **Not run.** Needs the CDN, a wallet and your AI account |
 | The model follows the system prompt | **Not testable offline.** Tests check what the tools return, not model behaviour |
 
-Note on confirmation: `create_support_ticket` requires `user_confirmed: true`, but that flag is **set by the model**, so the server cannot prove the person agreed; the system prompt and the tool description are what make the model ask first. AI Connect's tool approval is opt-in through the `approval` attribute, which Relay does **not** set, so no approval card is shown by default. Because the tool is not marked read-only, enabling `approval` would make AI Connect ask the visitor before each ticket is created. That is the stronger control, and it has not been tested here.
+Note on confirmation: `create_support_ticket` requires `user_confirmed: true`; the model supplies that flag, so it is not proof of consent by itself. The page now sets `approval="ask"` on `<aiconnect-chat>` so AI Connect asks the visitor to approve tool calls. The markup and attribute are covered by an automated test, but the approval UI and its behaviour have **not yet been verified in a live browser**. Treat the approval prompt as an additional safeguard, not a substitute for the assistant asking clearly and receiving an explicit yes.
 
 ## Configuration
 
@@ -168,7 +168,7 @@ The scenario tests simulate a compliant assistant calling the tools. **No langua
 
 ## Deployment
 
-Any Node 20 host works: set `RELAY_ALLOWED_ORIGINS` to your public origin, terminate TLS in front, set `HOST`, `RELAY_ADMIN_TOKEN` and, behind a proxy, `RELAY_TRUST_PROXY=1`. Docker: `docker build -t relay . && docker run -p 4700:4700 -v relay-data:/data -e RELAY_ADMIN_TOKEN=... relay` (untested here; inside Docker the dashboard needs the admin token because requests are not loopback). To appear in AI Connect's Explore, publish the `tensorpass-key` line from `/.well-known/tensorpass-site.txt` on your own domain. Nothing here has been deployed.
+The prototype is deployed at https://relay-support-desk.onrender.com. Its public health endpoint and configuration endpoint have been checked; the site key is configured. The live AI Connect conversation and tool-approval flow have not yet been verified in a real browser. The current Render free deployment reports `local-jsonl` storage: ticket data is not durable across service restarts, and the dashboard remains local-only unless an admin token is configured. Do not use this deployment for real customer data. For another Node 20 host, set `RELAY_ALLOWED_ORIGINS` to your public origin, terminate TLS in front, set `HOST`, `RELAY_ADMIN_TOKEN` and, behind a proxy, `RELAY_TRUST_PROXY=1`. Docker: `docker build -t relay . && docker run -p 4700:4700 -v relay-data:/data -e RELAY_ADMIN_TOKEN=... relay` (untested here; inside Docker the dashboard needs the admin token because requests are not loopback). To appear in AI Connect's Explore, publish the `tensorpass-key` line from `/.well-known/tensorpass-site.txt` on your own domain.
 
 ## AI assistance disclosure
 
