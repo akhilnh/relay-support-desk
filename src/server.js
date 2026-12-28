@@ -33,7 +33,7 @@ function createApp(opts = {}) {
   const keyValid = /^tpk_[A-Za-z0-9_-]+$/.test(siteKey);
   const adminToken = (opts.adminToken ?? env.RELAY_ADMIN_TOKEN ?? "").trim();
   const trustProxy = (opts.trustProxy ?? env.RELAY_TRUST_PROXY) === true || env.RELAY_TRUST_PROXY === "1";
-  const extraOrigins = (opts.allowedOrigins ?? env.RELAY_ALLOWED_ORIGINS ?? "").split(",").map((s) => s.trim().replace(/\/$/, "")).filter(Boolean);
+  const renderOrigin = env.RENDER_EXTERNAL_HOSTNAME ? `https://${env.RENDER_EXTERNAL_HOSTNAME}` : "";\n  const extraOrigins = [...(opts.allowedOrigins ?? env.RELAY_ALLOWED_ORIGINS ?? "").split(","), renderOrigin].map((s) => s.trim().replace(/\/$/, "")).filter(Boolean);
   const store = createStore(dataDir, { maxTickets: Number(opts.maxTickets ?? env.RELAY_MAX_TICKETS) || 2000 });
   const generalLimit = createLimiter(120, 60000);
   const ticketLimit = createLimiter(Number(opts.ticketsPer10Min) || 10, 10 * 60000);
