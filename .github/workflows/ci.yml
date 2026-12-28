@@ -20,5 +20,7 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 22
+      - name: Install official MCP SDK for protocol integration test
+        run: npm install --no-save @modelcontextprotocol/sdk@1
       - name: Run automated tests
         run: npm test
