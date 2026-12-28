@@ -66,7 +66,7 @@ test("the served page wires AI Connect exactly as documented", async (t) => {
   const html = (await request(port, "GET", "/")).text;
   assert.match(html, /<script src="https:\/\/cdn\.jsdelivr\.net\/npm\/@tensorpass\/aiconnect-elements@0\.1\/dist\/aiconnect-elements\.js" data-site-key="tpk_testkey123" defer>/);
   const el = /<aiconnect-chat([\s\S]*?)>\s*<\/aiconnect-chat>/.exec(html)[1];
-  assert.match(el, /variant="popup"/); assert.match(el, /mcp="\/api\/mcp"/);
+  assert.match(el, /variant="popup"/); assert.match(el, /approval="ask"/); assert.match(el, /mcp="\/api\/mcp"/);
   assert.match(el, /system="/); assert.match(el, /suggestions='\[/); assert.match(el, /tool-labels='\{/);
   const labels = JSON.parse(/tool-labels='([^']*)'/.exec(el)[1]);
   assert.deepEqual(Object.keys(labels).sort(), ["categorize_support_issue", "create_support_ticket", "list_recurring_issues", "search_support_knowledge", "structure_support_report"]);

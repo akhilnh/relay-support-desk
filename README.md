@@ -161,7 +161,7 @@ The scenario tests simulate a compliant assistant calling the tools. **No langua
 
 - Prototype storage: one process, local JSONL file, 2000-ticket cap, no database, no email, no real ticketing integration.
 - Keyword search over 14 sample articles; no semantic search. English only.
-- The MCP server is hand-written and legacy-era only (see table above); the official-SDK test has not been run.
+- The MCP server is hand-written and currently implements the legacy initialize-based MCP transport; the official-SDK test has not been run. The current AI Connect release also sends headers introduced by the 2026-07-28 MCP revision, so full compatibility with that transport revision remains unverified.
 - Live AI Connect and AI Wallet behaviour is untested by the author. The Docker image is untested (no Docker in the build environment). The browser checks ran in headless Chromium with the CDN unreachable, so the real chat component was not loaded.
 - Visual quality was checked with programmatic assertions and screenshots, not by human review.
 - Ticket duplicate detection compares the summary, expected, actual and steps; a re-worded duplicate creates a new ticket.
