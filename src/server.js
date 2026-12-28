@@ -182,7 +182,7 @@ function createApp(opts = {}) {
 
 if (require.main === module) {
   const port = Number(process.env.PORT) || 4700;
-  const host = process.env.HOST || "127.0.0.1";
+  const host = process.env.HOST || "0.0.0.0";
   const { server } = createApp();
   server.listen(port, host, () => {
     console.log(`Relay Support Desk running at http://localhost:${port} (bound to ${host}; health: /health)`);
