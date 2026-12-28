@@ -1,5 +1,5 @@
 "use strict";
-const kb = require("./knowledge-base.json");
+const kb = require("../data/knowledge-base.json");
 
 const CATEGORIES = [...new Set(kb.map((a) => a.category))];
 const STOP = new Set(["the", "a", "an", "and", "or", "to", "of", "in", "on", "is", "it", "my", "i", "me", "for", "with", "that", "this", "when", "keeps", "app", "not", "are", "was", "be", "do", "does", "can", "cant", "how", "why", "what"]);
