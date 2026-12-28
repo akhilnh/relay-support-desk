@@ -1,0 +1,412 @@
+[
+  {
+    "id": "KB-SIGN-001",
+    "category": "sign-in",
+    "title": "Cannot sign in: credentials rejected",
+    "keywords": [
+      "sign in",
+      "login",
+      "log in",
+      "password rejected",
+      "incorrect",
+      "invalid credentials",
+      "locked"
+    ],
+    "summary": "The sign-in form rejects an account that should be valid. Most cases are a typo, a different sign-in method than the one used at registration, or a temporary lockout.",
+    "steps": [
+      "Check the email address for typos and look for a different address used at registration.",
+      "Try the sign-in method you used when you created the account (email, single sign-on or a linked provider).",
+      "Use the 'Forgot password' link on the sign-in page to start a reset. Never send a password to support.",
+      "If the account was locked after repeated attempts, wait 15 minutes before trying again.",
+      "Try a private browsing window to rule out stale cookies or extensions."
+    ],
+    "collect": [
+      "browser and version",
+      "operating system",
+      "exact on-screen message",
+      "sign-in method used",
+      "whether password reset email arrived"
+    ],
+    "escalate_when": "Reset email never arrives after 30 minutes and spam folder is checked, or the account appears locked for more than 24 hours."
+  },
+  {
+    "id": "KB-SIGN-002",
+    "category": "sign-in",
+    "title": "Single sign-on loops back to the sign-in page",
+    "keywords": [
+      "sso",
+      "single sign-on",
+      "redirect loop",
+      "loops",
+      "keeps returning",
+      "cookie",
+      "third-party"
+    ],
+    "summary": "After identity-provider approval the user lands on the sign-in page again. Usually caused by blocked cookies or a stale session.",
+    "steps": [
+      "Open the workspace in a private window and try again.",
+      "Allow cookies for the workspace domain and the identity provider domain.",
+      "Clear site data for the workspace domain only, then retry.",
+      "Try a second browser to see whether the loop is browser-specific."
+    ],
+    "collect": [
+      "browser and version",
+      "identity provider name",
+      "whether it works in a private window",
+      "exact URL pattern the loop shows (without tokens)"
+    ],
+    "escalate_when": "The loop happens in every browser and for several users in the same organisation."
+  },
+  {
+    "id": "KB-VER-001",
+    "category": "verification",
+    "title": "Verification email or code does not arrive",
+    "keywords": [
+      "verification",
+      "verify",
+      "email not received",
+      "code not arriving",
+      "confirmation email",
+      "spam",
+      "sms",
+      "delayed"
+    ],
+    "summary": "Verification messages are sent right after the request. Delays usually come from spam filtering, a mistyped address or too many resend requests.",
+    "steps": [
+      "Check spam, promotions and quarantine folders.",
+      "Confirm the address on the verification screen has no typo.",
+      "Wait 2 minutes before requesting another message; repeated requests can delay delivery.",
+      "Ask your IT team whether the sender domain is blocked.",
+      "Never share the verification code with anyone, including support."
+    ],
+    "collect": [
+      "email provider type (personal or company)",
+      "time of the request with time zone",
+      "whether the address was edited"
+    ],
+    "escalate_when": "No message arrives after two requests spaced 10 minutes apart and the address is correct."
+  },
+  {
+    "id": "KB-VER-002",
+    "category": "verification",
+    "title": "Verification link expired or says already used",
+    "keywords": [
+      "expired",
+      "link expired",
+      "already used",
+      "invalid link",
+      "verification link"
+    ],
+    "summary": "Verification links are single-use and time-limited. Opening an older link after requesting a new one shows an expired or used message.",
+    "steps": [
+      "Request a fresh link and use only the newest message.",
+      "Open the link in the same browser where you started sign-up.",
+      "Avoid email scanners that pre-open links; if your company uses one, ask IT to allow-list the sender."
+    ],
+    "collect": [
+      "time the link was requested",
+      "whether more than one link was requested"
+    ],
+    "escalate_when": "A newly requested link is immediately reported as used."
+  },
+  {
+    "id": "KB-BILL-001",
+    "category": "billing",
+    "title": "Charged twice or unexpected charge",
+    "keywords": [
+      "charged twice",
+      "double charge",
+      "duplicate",
+      "unexpected charge",
+      "invoice",
+      "billing",
+      "refund",
+      "payment"
+    ],
+    "summary": "Two charges can be a pending authorisation plus a final charge, or a real duplicate after a retry. Support needs invoice details, never full card numbers.",
+    "steps": [
+      "Compare the two entries: a pending authorisation disappears within a few business days.",
+      "Open the billing page and check the invoice list for one or two invoices.",
+      "Note the invoice number, amount, currency and date.",
+      "Share only the last four digits of the card if needed. Never send a full card number."
+    ],
+    "collect": [
+      "invoice number",
+      "amount and currency",
+      "date of each charge",
+      "last four digits of card only"
+    ],
+    "escalate_when": "Two settled invoices exist for the same period, or the amount does not match the plan."
+  },
+  {
+    "id": "KB-BILL-002",
+    "category": "billing",
+    "title": "Plan or seat count does not match what I bought",
+    "keywords": [
+      "plan",
+      "upgrade",
+      "downgrade",
+      "seats",
+      "subscription",
+      "limit",
+      "pricing",
+      "not updated"
+    ],
+    "summary": "Plan changes apply at the next billing cycle unless an immediate upgrade was chosen. Seat counts include pending invitations.",
+    "steps": [
+      "Open the billing page and read the current plan and renewal date.",
+      "Count pending invitations in addition to active members.",
+      "Sign out and back in to refresh entitlements after an upgrade.",
+      "Note the plan name shown before and after the change."
+    ],
+    "collect": [
+      "plan name shown",
+      "renewal date",
+      "number of seats shown vs expected"
+    ],
+    "escalate_when": "The plan still shows the old tier more than one hour after a confirmed upgrade."
+  },
+  {
+    "id": "KB-SYNC-001",
+    "category": "synchronization",
+    "title": "Changes do not sync between devices",
+    "keywords": [
+      "sync",
+      "synchronization",
+      "not syncing",
+      "out of date",
+      "stale",
+      "devices",
+      "missing changes",
+      "conflict"
+    ],
+    "summary": "Sync stalls most often because of a paused connection, an outdated app version or an offline device holding unsent changes.",
+    "steps": [
+      "Check the sync indicator on both devices for a paused or offline state.",
+      "Update both devices to the latest app version.",
+      "Keep the offline device open and online for a few minutes so queued changes can send.",
+      "Do not uninstall the app before pending changes are sent; unsent changes may be lost.",
+      "Make a small test edit on one device and note whether it appears on the other."
+    ],
+    "collect": [
+      "app version on each device",
+      "operating system on each device",
+      "time of last successful sync",
+      "whether either device was offline"
+    ],
+    "escalate_when": "A test edit does not appear after 10 minutes on a stable connection, or data appears to be missing."
+  },
+  {
+    "id": "KB-SYNC-002",
+    "category": "synchronization",
+    "title": "Duplicate or conflicting items after sync",
+    "keywords": [
+      "duplicate",
+      "conflict",
+      "two copies",
+      "overwritten",
+      "merged"
+    ],
+    "summary": "When two devices edit the same item offline, the product keeps both versions as a conflict copy instead of overwriting either.",
+    "steps": [
+      "Look for items with a 'conflict' label next to the original.",
+      "Compare both versions before deleting anything.",
+      "Keep the version you need and remove the other only after checking."
+    ],
+    "collect": [
+      "item type",
+      "devices involved",
+      "approximate edit times"
+    ],
+    "escalate_when": "An edit is missing from both versions."
+  },
+  {
+    "id": "KB-PERF-001",
+    "category": "performance",
+    "title": "App is slow or freezes",
+    "keywords": [
+      "slow",
+      "lag",
+      "freeze",
+      "freezing",
+      "unresponsive",
+      "hang",
+      "high cpu",
+      "memory",
+      "performance"
+    ],
+    "summary": "Slowness is commonly tied to very large workspaces, many open tabs, outdated versions or heavy extensions.",
+    "steps": [
+      "Note whether the slowness is constant or happens after a specific action.",
+      "Close other heavy tabs and apps, then retry.",
+      "Disable browser extensions in a private window to rule them out.",
+      "Check whether the issue occurs in a second browser or on another network.",
+      "Record the app version and approximate workspace size."
+    ],
+    "collect": [
+      "browser and version",
+      "operating system",
+      "app version",
+      "what action is slow",
+      "approximate workspace size",
+      "does it happen in a private window"
+    ],
+    "escalate_when": "Reproducible freeze with a clean browser profile, or a regression right after an update."
+  },
+  {
+    "id": "KB-PERF-002",
+    "category": "performance",
+    "title": "App crashes or closes unexpectedly",
+    "keywords": [
+      "crash",
+      "crashes",
+      "crashing",
+      "closes",
+      "quits",
+      "white screen",
+      "blank screen",
+      "stopped working",
+      "error"
+    ],
+    "summary": "A crash needs a reproducible pattern. The goal is to find the action, the environment and any visible error before reporting.",
+    "steps": [
+      "Note what you were doing immediately before the crash.",
+      "Check the app version and update if a newer one is available.",
+      "Restart the app and try the same action once to see whether it repeats.",
+      "Try a private window or a second browser (web) or a restart of the device (mobile and desktop).",
+      "Copy the exact error text if one appears. Do not include passwords or tokens."
+    ],
+    "collect": [
+      "app version",
+      "operating system and version",
+      "browser and version if on web",
+      "exact error text",
+      "numbered reproduction steps",
+      "how often it happens",
+      "when it started"
+    ],
+    "escalate_when": "It repeats with the same steps on the latest version, or data loss is involved."
+  },
+  {
+    "id": "KB-UPL-001",
+    "category": "uploads",
+    "title": "File upload fails or stalls",
+    "keywords": [
+      "upload",
+      "uploading",
+      "file",
+      "attachment",
+      "too large",
+      "stuck",
+      "failed",
+      "size limit",
+      "image"
+    ],
+    "summary": "Uploads fail because of size limits, unsupported types, unstable networks or browser extensions that block requests.",
+    "steps": [
+      "Check the file size and type against the limits listed on the upload dialog.",
+      "Try a smaller file to see whether size is the cause.",
+      "Try a different network, or turn off VPN and content blockers temporarily.",
+      "Rename the file with plain characters and retry.",
+      "Note any percentage where the upload stops."
+    ],
+    "collect": [
+      "file type",
+      "file size",
+      "browser and version",
+      "exact error text",
+      "percentage where it stalls"
+    ],
+    "escalate_when": "Small files fail too on more than one network."
+  },
+  {
+    "id": "KB-NOTI-001",
+    "category": "notifications",
+    "title": "Notifications are late or missing",
+    "keywords": [
+      "notification",
+      "notifications",
+      "push",
+      "alerts",
+      "email notifications",
+      "not receiving",
+      "muted",
+      "badge"
+    ],
+    "summary": "Missing alerts are usually caused by device permissions, focus modes or notification preferences in the workspace.",
+    "steps": [
+      "Check notification preferences in the workspace settings.",
+      "Confirm browser or system permission for notifications is allowed.",
+      "Disable focus or do-not-disturb modes and send a test.",
+      "Check the spam folder for email notifications.",
+      "Note which channel (push, email, in-app) is affected."
+    ],
+    "collect": [
+      "channel affected",
+      "device and operating system",
+      "app version",
+      "when it last worked"
+    ],
+    "escalate_when": "Test notifications never arrive on any channel with permissions confirmed."
+  },
+  {
+    "id": "KB-CONN-001",
+    "category": "connectivity",
+    "title": "Cannot connect or 'network error' appears",
+    "keywords": [
+      "connect",
+      "connection",
+      "network error",
+      "offline",
+      "timeout",
+      "timed out",
+      "cannot reach",
+      "502",
+      "503",
+      "vpn",
+      "firewall",
+      "proxy"
+    ],
+    "summary": "Connection errors point to local networks, VPNs and firewalls more often than service incidents, but the status page should be checked first.",
+    "steps": [
+      "Check the public status page for an active incident.",
+      "Test another website to confirm the device is online.",
+      "Try another network such as a mobile hotspot.",
+      "Turn off VPN or proxy temporarily and retry.",
+      "Record the exact error text and the time with time zone."
+    ],
+    "collect": [
+      "exact error text",
+      "time with time zone",
+      "network type",
+      "VPN or proxy in use",
+      "browser or app version"
+    ],
+    "escalate_when": "The status page is green, the problem appears on several networks, and several users are affected."
+  },
+  {
+    "id": "KB-CONN-002",
+    "category": "connectivity",
+    "title": "Real-time updates stop while the page is open",
+    "keywords": [
+      "real-time",
+      "live updates",
+      "websocket",
+      "stops updating",
+      "reconnecting",
+      "disconnected"
+    ],
+    "summary": "Live updates need a long-lived connection that some corporate proxies close.",
+    "steps": [
+      "Reload the page and watch whether a 'reconnecting' banner appears.",
+      "Try from a network without a proxy.",
+      "Ask your IT team whether long-lived connections are allowed."
+    ],
+    "collect": [
+      "network type",
+      "proxy or firewall in use",
+      "time it stopped"
+    ],
+    "escalate_when": "It fails on all networks."
+  }
+]

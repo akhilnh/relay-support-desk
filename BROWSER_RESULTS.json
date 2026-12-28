@@ -1,0 +1,302 @@
+[
+ {
+  "check": "[desktop] no uncaught script errors",
+  "pass": true,
+  "detail": "[]"
+ },
+ {
+  "check": "[desktop] no horizontal overflow",
+  "pass": true,
+  "detail": "[1280, 1280]"
+ },
+ {
+  "check": "[desktop] aiconnect-chat element present with documented attributes",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "check": "[desktop] chat-load fallback notice is shown when the CDN script cannot load",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "check": "[desktop] contrast .lede >= 4.5",
+  "pass": true,
+  "detail": "9.9"
+ },
+ {
+  "check": "[desktop] contrast .muted >= 4.5",
+  "pass": true,
+  "detail": "4.76"
+ },
+ {
+  "check": "[desktop] contrast h1 >= 4.5",
+  "pass": true,
+  "detail": "17.06"
+ },
+ {
+  "check": "[desktop] contrast .btn.primary >= 4.5",
+  "pass": true,
+  "detail": "7.9"
+ },
+ {
+  "check": "[desktop] contrast .badge >= 4.5",
+  "pass": true,
+  "detail": "7.07"
+ },
+ {
+  "check": "[desktop] header status pills have text for assistive tech",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "check": "[desktop] first Tab stop is the skip link",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "check": "[desktop] tabbable controls all have an accessible name",
+  "pass": true,
+  "detail": "[]"
+ },
+ {
+  "check": "[desktop] tabbable controls all show a focus indicator",
+  "pass": true,
+  "detail": "[]"
+ },
+ {
+  "check": "[desktop] exactly one h1",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "check": "[desktop] every input has a label",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "check": "[desktop] builder empty state visible first",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "check": "[desktop] checking with no summary shows an error",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "check": "[desktop] vague report lists required follow-up questions",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "check": "[desktop] focus moves to the results",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "check": "[desktop] ticket button disabled until confirmed",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "check": "[desktop] guidance search shows KB article for a crash",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "check": "[desktop] complete report becomes ready and asks about the intermittent pattern",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "check": "[desktop] ticket button enabled after confirmation",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "check": "[desktop] ticket reference shown with the expected format",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "check": "[desktop] dashboard shows the new ticket",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "check": "[desktop] dashboard counts update",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "check": "[desktop] duplicate report is not re-created (same ref, still 1 ticket)",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "check": "[desktop] secret is rejected in the UI and not echoed",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "check": "[desktop] 'cannot describe steps' flags follow-up and is ready for a ticket",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "check": "[desktop] network failure shows an error state",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "check": "[desktop] knowledge-base search filters articles",
+  "pass": true,
+  "detail": "(2, 14)"
+ },
+ {
+  "check": "[desktop] knowledge-base empty state",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "check": "[desktop] category chip filters",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "check": "[mobile] no uncaught script errors",
+  "pass": true,
+  "detail": "[]"
+ },
+ {
+  "check": "[mobile] no horizontal overflow",
+  "pass": true,
+  "detail": "[390, 390]"
+ },
+ {
+  "check": "[mobile] aiconnect-chat element present with documented attributes",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "check": "[mobile] chat-load fallback notice is shown when the CDN script cannot load",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "check": "[mobile] contrast .lede >= 4.5",
+  "pass": true,
+  "detail": "9.9"
+ },
+ {
+  "check": "[mobile] contrast .muted >= 4.5",
+  "pass": true,
+  "detail": "4.76"
+ },
+ {
+  "check": "[mobile] contrast h1 >= 4.5",
+  "pass": true,
+  "detail": "17.06"
+ },
+ {
+  "check": "[mobile] contrast .btn.primary >= 4.5",
+  "pass": true,
+  "detail": "7.9"
+ },
+ {
+  "check": "[mobile] contrast .badge >= 4.5",
+  "pass": true,
+  "detail": "4.51"
+ },
+ {
+  "check": "[mobile] header status pills have text for assistive tech",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "check": "[mobile] navigation stays reachable",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "check": "[mobile] tap targets at least 36px tall",
+  "pass": true,
+  "detail": "[]"
+ },
+ {
+  "check": "[mobile] builder works at phone width",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "check": "[mobile] no overflow after results",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "check": "[desktop-dark] no uncaught script errors",
+  "pass": true,
+  "detail": "[]"
+ },
+ {
+  "check": "[desktop-dark] no horizontal overflow",
+  "pass": true,
+  "detail": "[1280, 1280]"
+ },
+ {
+  "check": "[desktop-dark] aiconnect-chat element present with documented attributes",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "check": "[desktop-dark] chat-load fallback notice is shown when the CDN script cannot load",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "check": "[desktop-dark] contrast .lede >= 4.5",
+  "pass": true,
+  "detail": "12.75"
+ },
+ {
+  "check": "[desktop-dark] contrast .muted >= 4.5",
+  "pass": true,
+  "detail": "6.83"
+ },
+ {
+  "check": "[desktop-dark] contrast h1 >= 4.5",
+  "pass": true,
+  "detail": "15.29"
+ },
+ {
+  "check": "[desktop-dark] contrast .btn.primary >= 4.5",
+  "pass": true,
+  "detail": "6.29"
+ },
+ {
+  "check": "[desktop-dark] contrast .badge >= 4.5",
+  "pass": true,
+  "detail": "10.39"
+ },
+ {
+  "check": "[desktop-dark] header status pills have text for assistive tech",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "check": "[token mode] dashboard shows locked state",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "check": "[token mode] wrong token stays locked",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "check": "[token mode] correct token unlocks and shows the empty state",
+  "pass": true,
+  "detail": ""
+ }
+]

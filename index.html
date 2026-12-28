@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Relay · Global Support Desk</title>
+<meta name="description" content="Relay turns unclear customer complaints into reproducible engineering reports. A prototype built on TensorPass AI Connect and MCP.">
+<link rel="icon" href="/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap bar">
+    <a class="brand" href="#top" aria-label="Relay home"><img src="/logo.svg" alt="" width="28" height="28"><span>Relay</span><em>Support Desk</em></a>
+    <nav aria-label="Primary">
+      <a href="#assistant">Assistant</a><a href="#builder">Report builder</a><a href="#dashboard">Dashboard</a><a href="#knowledge">Knowledge base</a>
+    </nav>
+    <div class="pills">
+      <span class="pill" id="pill-server" data-state="unknown" role="status"><i></i><b>Server</b></span>
+      <span class="pill" id="pill-wallet" data-state="unknown" role="status"><i></i><b>AI Wallet</b></span>
+    </div>
+  </div>
+</header>
+
+<main id="main" tabindex="-1">
+<section class="hero" id="top">
+  <div class="wrap hero-grid">
+    <div>
+      <p class="eyebrow">Prototype &middot; Not connected to any real company's support</p>
+      <h1>From &ldquo;it keeps crashing&rdquo; to a report an engineer can reproduce.</h1>
+      <p class="lede">Relay talks with customers, asks the right follow-up questions, searches the knowledge base before it suggests anything, and only creates a ticket when the customer asks for one.</p>
+      <div class="cta">
+        <a class="btn primary" href="#assistant">Try the assistant</a>
+        <a class="btn" href="#builder">Open report builder</a>
+      </div>
+      <p class="privacy"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 2 4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5l-8-3Zm-1 14-3-3 1.4-1.4L11 13.2l4.6-4.6L17 10l-6 6Z" fill="currentColor"/></svg>
+        Relay never needs passwords, authentication codes, recovery phrases, API keys, access tokens or full card numbers, and refuses to store them.</p>
+    </div>
+    <ol class="flow" aria-label="Support workflow">
+      <li><b>1</b><span>Understand<small>Plain-language intake</small></span></li>
+      <li><b>2</b><span>Clarify<small>Focused follow-up questions</small></span></li>
+      <li><b>3</b><span>Search<small>Knowledge base first</small></span></li>
+      <li><b>4</b><span>Troubleshoot<small>One safe step at a time</small></span></li>
+      <li><b>5</b><span>Capture<small>Environment &amp; steps</small></span></li>
+      <li><b>6</b><span>Structure<small>Expected vs actual</small></span></li>
+      <li><b>7</b><span>Confirm &amp; ticket<small>Only on request</small></span></li>
+    </ol>
+  </div>
+</section>
+
+<section class="wrap section" id="assistant">
+  <div class="section-head"><h2>Assistant</h2><p>Chat runs on the visitor's own AI account through AI Wallet. Use the round chat button at the bottom right of this page.</p></div>
+  <div class="grid-2">
+    <article class="card">
+      <h3>How to try it</h3>
+      <div id="chat-help" class="notice" hidden role="alert"><b>The AI Connect chat component did not load.</b><p>It is served from the jsDelivr CDN. Check your connection or any content blocker, then reload. The report builder below still works.</p></div>
+      <div id="wallet-help" class="notice" hidden>
+        <b>AI Wallet not detected in this browser.</b>
+        <p>The chat needs AI Wallet (browser extension or the TensorPass app) or a web sign-in offered by the chat window. The report builder below works without it.</p>
+      </div>
+      <ol class="steps">
+        <li>Open the chat button and connect an AI account if asked.</li>
+        <li>Describe a problem the way a customer would, for example <em>&ldquo;The app keeps crashing.&rdquo;</em></li>
+        <li>Answer the follow-up questions. Say what you actually see; Relay does not assume results.</li>
+        <li>When the report looks right, say <em>&ldquo;Please create a ticket.&rdquo;</em></li>
+      </ol>
+      <p class="muted small">The assistant calls five tools on this app's MCP server: <code>search_support_knowledge</code>, <code>categorize_support_issue</code>, <code>structure_support_report</code>, <code>create_support_ticket</code> and <code>list_recurring_issues</code>.</p>
+    </article>
+    <article class="card chat-preview" aria-label="Illustration of a conversation">
+      <p class="tag">Illustration of the intended flow, not a live chat</p>
+      <div class="msg them">The app keeps crashing.</div>
+      <div class="msg us">Sorry about that. Let&rsquo;s pin it down. What were you doing right before it closed, and which device and app version are you on?</div>
+      <div class="msg them">Opening settings on my laptop.</div>
+      <div class="tool">Searching the knowledge base &middot; Categorising the issue</div>
+      <div class="msg us">Thanks. Does it crash every time you open Settings? Please try once in a private browser window and tell me what happens.</div>
+    </article>
+  </div>
+</section>
+
+<section class="wrap section" id="builder">
+  <div class="section-head"><h2>Report builder</h2><p>Works without a wallet. It calls the same MCP tools the assistant uses, so you can see exactly what an engineer would receive.</p></div>
+  <div class="grid-builder">
+    <form class="card" id="report-form" novalidate>
+      <div class="field"><label for="f-summary">Problem summary</label><input id="f-summary" name="summary" maxlength="300" placeholder="The app closes when I open Settings" required></div>
+      <div class="two">
+        <div class="field"><label for="f-expected">Expected behaviour</label><textarea id="f-expected" name="expected_behavior" rows="3" maxlength="600" placeholder="Settings opens"></textarea></div>
+        <div class="field"><label for="f-actual">Actual behaviour</label><textarea id="f-actual" name="actual_behavior" rows="3" maxlength="600" placeholder="The app closes with no message"></textarea></div>
+      </div>
+      <div class="field"><label for="f-steps">Steps to reproduce <span class="hint">one per line</span></label><textarea id="f-steps" name="steps" rows="4" placeholder="Open the app&#10;Click the profile icon&#10;Choose Settings"></textarea>
+        <label class="check small"><input type="checkbox" id="f-stepsunknown"> I can&rsquo;t describe the steps (the ticket will be flagged for follow-up)</label></div>
+      <div class="three">
+        <div class="field"><label for="f-os">Operating system</label><input id="f-os" name="operating_system" maxlength="100" placeholder="e.g. macOS 14"></div>
+        <div class="field"><label for="f-browser">Browser</label><input id="f-browser" name="browser" maxlength="100" placeholder="e.g. Firefox 130"></div>
+        <div class="field"><label for="f-ver">App version</label><input id="f-ver" name="app_version" maxlength="100" placeholder="e.g. 2.4.1"></div>
+      </div>
+      <div class="two">
+        <div class="field"><label for="f-err">Exact error text</label><input id="f-err" name="error_message" maxlength="500" placeholder="Copy it exactly"></div>
+        <div class="field"><label for="f-freq">How often</label>
+          <select id="f-freq" name="frequency"><option value="">Not sure yet</option><option value="always">Every time</option><option value="often">Often</option><option value="sometimes">Sometimes</option><option value="once">Once</option></select></div>
+      </div>
+      <div class="field"><label for="f-pattern">What differs when it works vs fails? <span class="hint">for intermittent problems</span></label><input id="f-pattern" name="pattern_notes" maxlength="400" placeholder="e.g. only with large projects"></div>
+      <details class="billing"><summary>Billing details <span class="hint">for charge questions</span></summary>
+        <div class="three">
+          <div class="field"><label for="f-inv">Invoice number</label><input id="f-inv" name="invoice_reference" maxlength="60" placeholder="INV-12345"></div>
+          <div class="field"><label for="f-amt">Amount and currency</label><input id="f-amt" name="amount_and_currency" maxlength="40" placeholder="29.00 EUR"></div>
+          <div class="field"><label for="f-date">Charge date(s)</label><input id="f-date" name="charge_date" maxlength="40" placeholder="3 Dec 2026"></div>
+        </div><p class="muted small">Never enter card numbers.</p></details>
+      <div class="field"><label for="f-email">Contact email <span class="hint">optional</span></label><input id="f-email" name="contact_email" type="email" maxlength="254" placeholder="name@example.com" autocomplete="email"></div>
+      <div class="actions">
+        <button class="btn primary" type="button" id="btn-check">Check report</button>
+        <button class="btn" type="button" id="btn-search">Search guidance</button>
+      </div>
+      <div class="confirm">
+        <label class="check"><input type="checkbox" id="f-confirm"> I want a ticket created from this report.</label>
+        <button class="btn dark" type="button" id="btn-ticket" disabled>Create ticket</button>
+      </div>
+      <p class="muted small">Do not enter passwords, codes, keys, tokens or card numbers. Relay tries to detect and reject them, but detection is not perfect, so please do not type them at all.</p>
+    </form>
+
+    <div class="card out" id="out" aria-live="polite">
+      <div class="empty" id="out-empty">
+        <svg viewBox="0 0 48 48" width="40" height="40" aria-hidden="true"><rect x="8" y="6" width="32" height="36" rx="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M15 16h18M15 24h18M15 32h10" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        <h3>No report yet</h3>
+        <p>Fill in what you know and choose <b>Check report</b>. Relay shows what is missing and the question to ask next.</p>
+      </div>
+      <div id="out-body" hidden></div>
+    </div>
+  </div>
+</section>
+
+<section class="wrap section" id="dashboard">
+  <div class="section-head"><h2>Issue dashboard</h2><p>Tickets stored locally in <code>data/tickets.jsonl</code> for this prototype. Visible from this machine only unless an admin token is configured.</p><button class="btn small-btn" id="btn-refresh" type="button">Refresh</button></div>
+  <div id="locked" class="card lock" hidden><h3>Dashboard locked</h3><p id="locked-msg" class="muted"></p><form id="unlock" hidden><label for="admin-token">Admin token</label><div class="inline"><input id="admin-token" type="password" autocomplete="off" required><button class="btn primary" type="submit">Unlock</button></div></form></div>
+  <div class="stats" id="stats"></div>
+  <div class="grid-2">
+    <article class="card"><h3>By category</h3><div id="cats"></div></article>
+    <article class="card"><h3>Recurring issues</h3><div id="recurring"></div></article>
+  </div>
+  <article class="card table-card"><h3>Recent tickets</h3><div id="tickets"></div></article>
+</section>
+
+<section class="wrap section" id="knowledge">
+  <div class="section-head"><h2>Knowledge base</h2><p>Sample articles for a fictional product. The assistant searches these before it suggests anything.</p></div>
+  <div class="kb-tools"><input id="kb-q" type="search" placeholder="Search, for example &ldquo;sync not updating&rdquo;" aria-label="Search the knowledge base"><div id="kb-chips" class="chips"></div></div>
+  <div id="kb-list" class="kb-list"></div>
+</section>
+</main>
+
+<footer class="foot"><div class="wrap">
+  <p><b>Relay Support Desk</b> is a prototype with a fictional product and sample data. It is not connected to any real company's support infrastructure and is not affiliated with TensorPass.</p>
+  <p>Built with <a href="https://github.com/tensorpass/aiconnect" rel="noopener">TensorPass AI Connect</a> Web Components and MCP. Developed with AI assistance (OpenAI GPT-6 and Perplexity). Apache-2.0.</p>
+</div></footer>
+
+<div id="toast" role="status" aria-live="polite"></div>
+
+<aiconnect-chat variant="popup" mcp="/api/mcp"
+  system="%%SYSTEM%%"
+  suggestions='["The app keeps crashing", "I was charged twice this month", "My changes do not sync between devices", "I never got my verification email"]'
+  tool-labels='{"search_support_knowledge": "Searching the knowledge base", "categorize_support_issue": "Categorising the issue", "structure_support_report": "Structuring the report", "create_support_ticket": "Creating the ticket", "list_recurring_issues": "Reviewing recurring issues"}'></aiconnect-chat>
+
+<script src="https://cdn.jsdelivr.net/npm/@tensorpass/aiconnect-elements@0.1/dist/aiconnect-elements.js" %%SITE_KEY_ATTR%% defer></script>
+<script src="/app.js" defer></script>
+</body>
+</html>

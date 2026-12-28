@@ -1,0 +1,90 @@
+RELAY SUPPORT DESK: TEST RESULTS
+Recorded 2026-12-27 22:49 UTC in the build sandbox (Node v20.20.2, headless Chromium 1161 via Playwright 1.51).
+
+A. EXECUTED
+1) npm test  ->  46 tests: 45 passed, 0 failed, 1 skipped
+   ok 1 - full support flow: initialize, list, search, categorize, structure, ticket, recurring
+   ok 2 - the served page wires AI Connect exactly as documented
+   ok 3 - site key is injected only when well formed; the well-known file is absent without one
+   ok 4 - handshake: initialize negotiates version, initialized notification gets 202 with no body
+   ok 5 - version negotiation: supports 2025-11-25, falls back to the newest legacy version for unknown requests
+   ok 6 - tools/list returns valid tool definitions
+   ok 7 - tools/call: results are text content; tool failures are isError results; unknown tools are protocol errors
+   ok 8 - ping works; unknown methods give -32601; malformed JSON-RPC gives 400
+   ok 9 - client responses to server requests are accepted and ignored with 202
+   ok 10 - GET and DELETE return 405 (stateless server: no stream, no sessions), as the AI Connect docs expect
+   ok 11 - MCP-Protocol-Version: invalid -> 400, absent -> accepted (assumed 2025-03-26)
+   ok 12 - modern-era (2026-07-28) requests get a 400 with a non-modern error so dual-era clients fall back to initialize
+   ok 13 - batching: allowed for older protocol versions, rejected from 2025-06-18, size limited
+   ok 14 - transport hygiene: content-type 415, size 413, preflight 204 with reflected headers for allowed origins, 403 otherwise
+   ok 15 - official MCP SDK client: connect, list, call every tool # SKIP @modelcontextprotocol/sdk is not installed (see header comment)
+   ok 16 - detects the secret types Relay says it blocks
+   ok 17 - does not flag ordinary support language
+   ok 18 - known limitations stay documented: these are NOT detected
+   ok 19 - secrets sent over MCP are rejected, never echoed, and never written to disk
+   ok 20 - Scenario A: customer cannot sign in
+   ok 21 - Scenario B: verification code never arrives
+   ok 22 - Scenario C: intermittent crash asks for the pattern and never claims reproduction
+   ok 23 - Scenario D: unexpected duplicate charge uses billing questions, not device questions, and refuses card numbers
+   ok 24 - Scenario E: too little information is not guessed or ticketed, but can be flagged for follow-up on request
+   ok 25 - Scenario F: customer accidentally shares credentials in several forms
+   ok 26 - server logs never contain submitted secrets
+   ok 27 - Host header must be an allowed host (DNS rebinding defence); /health is exempt
+   ok 28 - same-origin comparison alone is not trusted: an Origin that merely matches a spoofed Host is refused
+   ok 29 - configured public origins are allowed for Host and Origin
+   ok 30 - dashboard endpoints: loopback only by default; refused when proxied; token mode requires the right bearer
+   ok 31 - contact email is never returned by the dashboard API or the MCP tools
+   ok 32 - ticket creation is rate limited per client; the store cap is enforced
+   ok 33 - injection: static traversal and encoded variants return 404/400; HTML in fields is stored as data, JSONL stays one line
+   ok 34 - security headers, error hygiene and file permissions
+   ok 35 - knowledge base covers every required topic and every article is well formed
+   ok 36 - search ranks relevant articles, filters by category, and returns nothing for vague text
+   ok 37 - categorize assigns categories, priority and 'other' for unclear text
+   ok 38 - input schema validation rejects wrong types, enums and ranges
+   ok 39 - every tool has a title, description, object schema and read/write annotation
+   ok 40 - structure: vague report is not ready and lists questions; full report is ready
+   ok 41 - structure: customer text cannot forge extra summary lines
+   ok 42 - structure validates input and blocks secrets without echoing them
+   ok 43 - ticket needs explicit confirmation and required fields
+   ok 44 - ticket creation: unique refs, JSONL, dedupe, bad email, secrets, cap
+   ok 45 - concurrent creation keeps the file valid and refs unique; a reloaded store sees the data
+   ok 46 - corrupt JSONL lines are skipped, not fatal
+   # tests 46
+   # pass 45
+   # fail 0
+   # skipped 1
+
+2) Browser checks (python3 tests/browser/ui_check.py): 60/60 passed. Details: docs/BROWSER_RESULTS.json; screenshots: docs/screenshots/.
+   Covered: desktop 1280x800, mobile 390x844, dark mode; no overflow; keyboard tab order, names and focus rings; label coverage;
+   contrast of key text; report builder; guidance search; ticket creation and duplicate handling; dashboard update; secret rejection in UI;
+   network-failure error state; knowledge-base search, empty state and chips; chat-load fallback notice; locked dashboard in token mode.
+
+3) Clean-install check: copied the project to an empty directory, ran `npm install` (no dependencies, 0 vulnerabilities), `npm test`
+   (same 46/45/0/1), started `node src/server.js`, and confirmed /health, / (200), an MCP initialize POST (200, protocol 2025-06-18),
+   and GET /api/mcp (405). The server log contained only the two startup lines.
+
+B. NOT EXECUTED (could not be, in the build sandbox)
+ - Official MCP SDK client test (tests/official-sdk.integration.test.mjs): SKIPPED. The sandbox cannot reach the npm registry, so
+   @modelcontextprotocol/sdk could not be installed. The test is written but has never been run. Run: npm install --no-save @modelcontextprotocol/sdk@1 && npm run test:official
+ - Live <aiconnect-chat> with AI Wallet and a real AI account: NOT RUN. The AI Connect script is served from jsDelivr, which the sandbox
+   cannot reach (the browser run confirmed the fallback notice appears). Tests only check the page markup against the documented attributes.
+ - Docker build and run: NOT RUN (no Docker in the sandbox).
+ - Model behaviour: scenario tests call the tools the way a compliant assistant would. No language model took part.
+ - Human visual review of the UI: not done; screenshots are included for you to inspect.
+
+C. MANUAL STEPS STILL NEEDED FROM YOU
+ - docs/MANUAL_TEST_PLAN.md (live chat with AI Wallet), the official-SDK test above, and a visual look at docs/screenshots/.
+
+D. DEFECTS FOUND AND FIXED DURING THIS PASS (each now covered by a test where practical)
+ - Origin check trusted the Host header (DNS-rebinding hole): replaced by explicit Host and Origin allow-lists.
+ - Dashboard data was publicly readable: now loopback-only or bearer token.
+ - MCP: no Origin 403, no MCP-Protocol-Version validation, client responses rejected, batching not version-gated, 2025-11-25 not negotiable,
+   modern-era requests silently served: all corrected (see README table).
+ - Tool arguments were only partly validated: now checked against each tool's inputSchema.
+ - Secret detection missed: "use code 482913", "pw is ...", "password hunter2", Basic auth, CVV, full-width digits, zero-width-separated card numbers.
+   Fixed. Card check now needs a known brand prefix and valid length, so invoice numbers are not flagged.
+ - Weak KB matches (e.g. "It doesn't work") returned an unrelated article: relevance threshold added.
+ - UI: guidance search rendered "[object HTMLDivElement]" instead of articles (nested array passed to replaceChildren): fixed.
+ - UI: dark-mode primary button contrast 2.98:1 (now above 4.5:1); mobile navigation was hidden; billing summary tap target too small; no focus management after results.
+ - Billing reports asked device questions and could not hold invoice details; intermittent issues had no pattern question; reports with unknown steps could not be ticketed.
+ - package.json said Apache-2.0 while LICENSE is MIT: corrected to MIT. Earlier README credited a specific model I could not verify: replaced with an accurate disclosure.

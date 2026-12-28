@@ -1,0 +1,1 @@
+Independent prototype: an AI support desk that turns vague complaints into reproducible engineering reports and tickets. Built on TensorPass AI Connect Web Components with a self-hosted MCP server. Node.js, no dependencies. Not an official TensorPass product.
