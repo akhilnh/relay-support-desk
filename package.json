@@ -12,7 +12,7 @@
   "scripts": {
     "start": "node src/server.js",
     "dev": "node --watch src/server.js",
-    "test": "node --test tests/",
+    "test": "node --test",
     "test:official": "node --test tests/official-sdk.integration.test.mjs",
     "test:browser": "python3 tests/browser/ui_check.py"
   },
