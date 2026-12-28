@@ -1,0 +1,25 @@
+{
+  "name": "relay-support-desk",
+  "version": "1.1.0",
+  "description": "Relay: AI support desk prototype built on TensorPass AI Connect Web Components and a self-hosted MCP server.",
+  "private": true,
+  "license": "MIT",
+  "type": "commonjs",
+  "main": "src/server.js",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js",
+    "test": "node --test tests/",
+    "test:official": "node --test tests/official-sdk.integration.test.mjs",
+    "test:browser": "python3 tests/browser/ui_check.py"
+  },
+  "keywords": [
+    "support",
+    "mcp",
+    "tensorpass",
+    "aiconnect"
+  ]
+}
